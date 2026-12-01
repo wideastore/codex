@@ -279,6 +279,30 @@
       transform: translateY(-2px);
     }
 
+    /* ==========================================================================
+       6. 숫자 & 게이지 마우스 호버 자동 채우기 효과 (Hover-to-Fill)
+       ========================================================================== */
+    .fill-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 9999px;
+      background: rgba(148, 163, 184, 0.16);
+      overflow: hidden;
+    }
+
+    .fill-bar {
+      width: 18%;
+      height: 100%;
+      border-radius: 9999px;
+      transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    .fill-trigger:hover .fill-bar,
+    .fill-trigger.filled .fill-bar {
+      width: var(--target-fill, 100%);
+      box-shadow: 0 0 12px currentColor;
+    }
+
     @media (max-width: 768px) {
       .slide {
         padding: 4.25rem 1rem 5rem 1rem;
@@ -343,48 +367,48 @@
             <div class="reveal-item inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-cyan-400/10 border border-cyan-400/35 text-[#00F0FF] text-xs sm:text-sm font-semibold" style="--reveal-delay: 0.05s;">
               <span class="font-mono text-emerald-400">2026 ACADEMIC FESTIVAL</span>
               <span>·</span>
-              <span>교내 정보보안·화이트해커 동아리 <strong class="font-mono text-white">Code.X</strong></span>
+              <span>교내 프로그래밍, 사이버 보안 동아리 <strong class="font-mono text-white">Code.X</strong></span>
             </div>
-
-            <div class="reveal-item" style="--reveal-delay: 0.14s;">
-              <div class="flex items-center gap-3 mb-2">
-                <span class="font-mono text-xl sm:text-2xl font-black tracking-wider px-3 py-1 rounded-lg bg-cyan-400/15 border border-cyan-400/40 text-[#00F0FF]">
-                  Code.X
-                </span>
-                <span class="font-mono text-xs sm:text-sm tracking-[0.18em] text-slate-400 font-semibold">
-                  SECURITY CAMPAIGN
-                </span>
-              </div>
-              <h1 class="text-3xl sm:text-5xl xl:text-[3.35rem] font-black leading-[1.22] tracking-tight text-white">
-                AI 시대,<br />
-                <span class="bg-gradient-to-r from-[#00F0FF] via-cyan-200 to-emerald-300 bg-clip-text text-transparent">
-                  의심하는 습관
-                </span>이<br />
-                가장 강력한 방화벽입니다
-              </h1>
-            </div>
-
-            <p class="reveal-item text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl" style="--reveal-delay: 0.22s;">
-              생성형 AI와 자동화 해킹 기술이 결합하며 사이버 위협은 우리 교실과 스마트폰 바로 앞까지 다가왔습니다.
-              정보보안 동아리 <strong class="text-[#00F0FF] font-mono font-bold">Code.X</strong>와 함께 최신 위협을 이해하고, 고등학생 스스로 지키는 디지털 호신술을 지금 시작하세요.
-            </p>
-
-            <!-- 하단 핵심 요약 배지 카드 3개 -->
+            <!-- 하단 핵심 요약 배지 카드 3개 (호버 시 수치·게이지 자동 채우기) -->
             <div class="reveal-item grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-2" style="--reveal-delay: 0.3s;">
-              <div class="tilt-card p-4">
-                <div class="font-mono text-xs text-[#00F0FF] mb-1">01 / GLOBAL THREAT</div>
-                <div class="text-sm font-bold text-white">전세계 해킹 위협 & AI 급증</div>
-                <p class="text-xs text-slate-400 mt-1">주요 APT·랜섬웨어 거점 및 AI 공격 통계</p>
+              <div class="tilt-card fill-trigger p-4 flex flex-col justify-between gap-2.5">
+                <div>
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="font-mono text-xs text-[#00F0FF]">01 / GLOBAL</span>
+                    <span class="count-num font-mono text-sm font-black text-[#00F0FF]" data-target="1650" data-prefix="+" data-suffix="%">+1,650%</span>
+                  </div>
+                  <div class="text-sm font-bold text-white">전세계 해킹 위협 & AI 급증</div>
+                  <p class="text-xs text-slate-400 mt-1">주요 APT·랜섬웨어 거점 및 AI 공격 통계</p>
+                </div>
+                <div class="fill-track">
+                  <div class="fill-bar bg-gradient-to-r from-cyan-400 to-emerald-400 text-[#00F0FF]" style="--target-fill: 92%;"></div>
+                </div>
               </div>
-              <div class="tilt-card p-4">
-                <div class="font-mono text-xs text-[#FF4D6D] mb-1">02 / CASE ANALYSIS</div>
-                <div class="text-sm font-bold text-white">최신 딥페이크·악성코드 사례</div>
-                <p class="text-xs text-slate-400 mt-1">10대·청소년 타깃 신종 해킹 수법 해부</p>
+              <div class="tilt-card fill-trigger p-4 flex flex-col justify-between gap-2.5">
+                <div>
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="font-mono text-xs text-[#FF4D6D]">02 / CASES</span>
+                    <span class="count-num font-mono text-sm font-black text-[#FF4D6D]" data-target="3" data-suffix="대 위협">3대 위협</span>
+                  </div>
+                  <div class="text-sm font-bold text-white">최신 딥페이크·악성코드 사례</div>
+                  <p class="text-xs text-slate-400 mt-1">10대·청소년 타깃 신종 해킹 수법 해부</p>
+                </div>
+                <div class="fill-track">
+                  <div class="fill-bar bg-gradient-to-r from-rose-500 to-amber-400 text-[#FF4D6D]" style="--target-fill: 85%;"></div>
+                </div>
               </div>
-              <div class="tilt-card p-4">
-                <div class="font-mono text-xs text-emerald-400 mb-1">03 / ACTION PLAN</div>
-                <div class="text-sm font-bold text-white">고등학생 4대 보안 실천 수칙</div>
-                <p class="text-xs text-slate-400 mt-1">Code.X 4중 방패 & 보안 방어력 진단</p>
+              <div class="tilt-card fill-trigger p-4 flex flex-col justify-between gap-2.5">
+                <div>
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="font-mono text-xs text-emerald-400">03 / ACTION</span>
+                    <span class="count-num font-mono text-sm font-black text-emerald-400" data-target="4" data-suffix="중 방패">4중 방패</span>
+                  </div>
+                  <div class="text-sm font-bold text-white">고등학생 4대 보안 실천 수칙</div>
+                  <p class="text-xs text-slate-400 mt-1">Code.X 4중 방패 & 보안 방어력 진단</p>
+                </div>
+                <div class="fill-track">
+                  <div class="fill-bar bg-gradient-to-r from-emerald-400 to-cyan-400 text-emerald-400" style="--target-fill: 100%;"></div>
+                </div>
               </div>
             </div>
           </div>
@@ -570,8 +594,8 @@
             </div>
 
             <!-- 선택된 해킹단체 상세 브리핑 박스 -->
-            <div id="threat-detail-box" class="bg-slate-900/90 border border-rose-500/35 rounded-xl p-4 transition-all">
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+            <div id="threat-detail-box" class="fill-trigger bg-slate-900/90 border border-rose-500/35 rounded-xl p-4 transition-all space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2">
                   <span id="threat-badge" class="px-2.5 py-0.5 rounded text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40">
                     동유럽권 랜섬웨어 조직
@@ -580,7 +604,10 @@
                     LockBit · RansomHub 계열 (서비스형 랜섬웨어)
                   </h4>
                 </div>
-                <span id="threat-risk" class="font-mono text-xs text-rose-400 font-bold">위험도: CRITICAL</span>
+                <span id="threat-risk" class="font-mono text-xs text-rose-400 font-bold">위험도: CRITICAL (<span class="count-num" data-target="96" data-suffix="/100">96/100</span>)</span>
+              </div>
+              <div class="fill-track">
+                <div id="threat-risk-bar" class="fill-bar bg-gradient-to-r from-amber-400 to-rose-500 text-rose-400" style="--target-fill: 96%;"></div>
               </div>
               <p id="threat-desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
                 AI로 취약점을 자동 스캔해 학교·병원·기업 서버에 침투한 뒤, 중요 데이터를 암호화하고 다크웹 유출을 협박하여 금전을 요구하는 이중 갈취 수법을 사용합니다.
@@ -588,18 +615,18 @@
             </div>
           </div>
 
-          <!-- 우측 (5컬럼): Chart.js 데이터 시각화 차트 2종 -->
+          <!-- 우측 (5컬럼): Chart.js 데이터 시각화 차트 2종 (호버 시 그래프 자동 채우기) -->
           <div class="reveal-item lg:col-span-5 flex flex-col gap-4 justify-between" style="--reveal-delay: 0.22s;">
             
             <!-- 차트 1: 2022~2026 AI 악용 해킹 공격 급증 추이 (복합 Bar + Line 차트) -->
-            <div class="tilt-card p-4 sm:p-5 flex-1 flex flex-col justify-between">
+            <div id="ai-trend-card" class="tilt-card fill-trigger p-4 sm:p-5 flex-1 flex flex-col justify-between">
               <div class="flex items-start justify-between gap-2 mb-2">
                 <div>
                   <h3 class="text-sm sm:text-base font-bold text-white">AI 악용 사이버 공격 급증 추이 (2022–2026)</h3>
                   <p class="text-xs text-slate-400">연간 AI 기반 공격 탐지 건수(만 건) 및 전체 해킹 내 AI 자동화 비중(%)</p>
                 </div>
-                <span class="font-mono text-xs font-bold text-rose-400 bg-rose-500/15 px-2 py-1 rounded">
-                  +1,650% 급증
+                <span class="font-mono text-xs font-bold text-rose-400 bg-rose-500/15 px-2.5 py-1 rounded shrink-0">
+                  <span class="count-num" data-target="1650" data-prefix="+" data-suffix="%">+1,650%</span> 급증
                 </span>
               </div>
               <div class="relative w-full h-[185px] sm:h-[200px]">
@@ -608,14 +635,14 @@
             </div>
 
             <!-- 차트 2: 2026 AI 기반 해킹 공격 유형별 비중 (도넛 차트) -->
-            <div class="tilt-card p-4 sm:p-5 flex-1 flex flex-col justify-between">
+            <div id="ai-doughnut-card" class="tilt-card fill-trigger p-4 sm:p-5 flex-1 flex flex-col justify-between">
               <div class="flex items-start justify-between gap-2 mb-2">
                 <div>
                   <h3 class="text-sm sm:text-base font-bold text-white">2026 AI 기반 해킹 공격 유형별 비중</h3>
                   <p class="text-xs text-slate-400">생성형 AI가 결합된 주요 침해사고 유형 분포</p>
                 </div>
-                <span class="font-mono text-xs font-bold text-sky-400 bg-sky-500/15 px-2 py-1 rounded">
-                  AI-POWERED
+                <span class="font-mono text-xs font-bold text-sky-400 bg-sky-500/15 px-2.5 py-1 rounded shrink-0">
+                  자동화 <span class="count-num" data-target="74" data-suffix="%">74%</span>
                 </span>
               </div>
               <div class="relative w-full h-[175px] sm:h-[190px]">
@@ -700,29 +727,11 @@
               <text x="542" y="38" fill="#FF4D6D" font-family="JetBrains Mono" font-size="11" font-weight="700">STAGE 03 · 확산</text>
               <text x="542" y="60" fill="#FFFFFF" font-size="14" font-weight="700">지인 사칭 · 2차 연쇄 감염</text>
               <text x="542" y="80" fill="#94A3B8" font-size="11">탈취된 SNS·메신저로 링크 유포</text>
-            </g>
-
-            <!-- 게이트 3 -->
-            <g transform="translate(745, 56)">
-              <circle r="15" fill="#064E3B" stroke="#10B981" stroke-width="2" />
-              <text x="0" y="4" text-anchor="middle" fill="#6EE7B7" font-size="11" font-weight="900">방어</text>
-            </g>
-
-            <!-- STAGE 4: 차단 골든타임 -->
-            <g id="chain-step-4" class="transition-opacity duration-300">
-              <rect x="775" y="14" width="210" height="84" rx="14" fill="#06281E" stroke="#10B981" stroke-width="2.5" />
-              <text x="792" y="38" fill="#34D399" font-family="JetBrains Mono" font-size="11" font-weight="800">STAGE 04 · 차단 골든타임</text>
-              <text x="792" y="60" fill="#FFFFFF" font-size="14" font-weight="800">콜백 검증 · 2FA · 세션 종료</text>
-              <text x="792" y="80" fill="#A7F3D0" font-size="11">즉시 비밀번호 변경 & 기기 격리</text>
-            </g>
-          </svg>
-        </div>
-
-        <!-- 하단 3개 최신 해킹 사례 3D 틸트 카드 -->
+        <!-- 하단 3개 최신 해킹 사례 3D 틸트 카드 (호버 시 피해·위험 게이지 자동 채우기) -->
         <div class="reveal-item grid grid-cols-1 md:grid-cols-3 gap-5" style="--reveal-delay: 0.22s;">
           
           <!-- 사례 카드 1 -->
-          <article class="case-card tilt-card p-5 sm:p-6 flex flex-col justify-between cursor-pointer" data-case="1">
+          <article class="case-card tilt-card fill-trigger p-5 sm:p-6 flex flex-col justify-between cursor-pointer" data-case="1">
             <div>
               <div class="flex items-center justify-between mb-4">
                 <span class="font-mono text-xs font-bold px-3 py-1 rounded-full bg-rose-500/15 text-[#FF4D6D] border border-rose-500/35">
@@ -745,8 +754,14 @@
               </p>
             </div>
 
-            <div class="pt-3 border-t border-slate-800 space-y-1.5">
-              <div class="text-xs font-mono text-[#FF4D6D]">주요 피해: 지인 사칭 금전 요구 · SNS 계정 탈취</div>
+            <div class="pt-3 border-t border-slate-800 space-y-2">
+              <div class="flex items-center justify-between text-xs font-mono text-[#FF4D6D]">
+                <span>전년 대비 사칭 피해 증가율</span>
+                <span class="count-num font-bold" data-target="310" data-prefix="+" data-suffix="%">+310%</span>
+              </div>
+              <div class="fill-track">
+                <div class="fill-bar bg-gradient-to-r from-rose-500 to-amber-400 text-[#FF4D6D]" style="--target-fill: 91%;"></div>
+              </div>
               <div class="text-xs font-semibold text-emerald-300 bg-emerald-500/10 border border-emerald-500/25 rounded-lg px-3 py-2">
                 🛡️ 차단 포인트: 전화를 끊고 기존 저장된 번호로 직접 콜백(재확인)
               </div>
@@ -754,7 +769,7 @@
           </article>
 
           <!-- 사례 카드 2 -->
-          <article class="case-card tilt-card p-5 sm:p-6 flex flex-col justify-between cursor-pointer" data-case="2">
+          <article class="case-card tilt-card fill-trigger p-5 sm:p-6 flex flex-col justify-between cursor-pointer" data-case="2">
             <div>
               <div class="flex items-center justify-between mb-4">
                 <span class="font-mono text-xs font-bold px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/35">
@@ -776,8 +791,14 @@
               </p>
             </div>
 
-            <div class="pt-3 border-t border-slate-800 space-y-1.5">
-              <div class="text-xs font-mono text-amber-400">주요 피해: 자동 로그인 쿠키 및 전체 계정 유출</div>
+            <div class="pt-3 border-t border-slate-800 space-y-2">
+              <div class="flex items-center justify-between text-xs font-mono text-amber-400">
+                <span>감염 시 브라우저 계정 유출 위험도</span>
+                <span class="count-num font-bold" data-target="89" data-suffix="%">89%</span>
+              </div>
+              <div class="fill-track">
+                <div class="fill-bar bg-gradient-to-r from-amber-400 to-rose-500 text-amber-400" style="--target-fill: 89%;"></div>
+              </div>
               <div class="text-xs font-semibold text-emerald-300 bg-emerald-500/10 border border-emerald-500/25 rounded-lg px-3 py-2">
                 🛡️ 차단 포인트: 비공식 .exe/.zip 실행 금지 및 공식 스토어 이용
               </div>
@@ -785,7 +806,7 @@
           </article>
 
           <!-- 사례 카드 3 -->
-          <article class="case-card tilt-card p-5 sm:p-6 flex flex-col justify-between cursor-pointer" data-case="3">
+          <article class="case-card tilt-card fill-trigger p-5 sm:p-6 flex flex-col justify-between cursor-pointer" data-case="3">
             <div>
               <div class="flex items-center justify-between mb-4">
                 <span class="font-mono text-xs font-bold px-3 py-1 rounded-full bg-cyan-400/15 text-[#00F0FF] border border-cyan-400/35">
@@ -808,8 +829,14 @@
               </p>
             </div>
 
-            <div class="pt-3 border-t border-slate-800 space-y-1.5">
-              <div class="text-xs font-mono text-[#00F0FF]">주요 피해: SNS 세션 탈취 및 소액결제·2차 스미싱</div>
+            <div class="pt-3 border-t border-slate-800 space-y-2">
+              <div class="flex items-center justify-between text-xs font-mono text-[#00F0FF]">
+                <span>모바일 큐싱(QR 피싱) 탐지 증가율</span>
+                <span class="count-num font-bold" data-target="215" data-prefix="+" data-suffix="%">+215%</span>
+              </div>
+              <div class="fill-track">
+                <div class="fill-bar bg-gradient-to-r from-cyan-400 to-indigo-400 text-[#00F0FF]" style="--target-fill: 84%;"></div>
+              </div>
               <div class="text-xs font-semibold text-emerald-300 bg-emerald-500/10 border border-emerald-500/25 rounded-lg px-3 py-2">
                 🛡️ 차단 포인트: QR 스캔 후 도메인 주소 확인 · 공용 Wi-Fi 로그인 자제
               </div>
@@ -924,7 +951,7 @@
           <div class="reveal-item lg:col-span-6 flex flex-col gap-4 justify-between" style="--reveal-delay: 0.22s;">
             
             <!-- 상단: 보안 등급 상태 배너 + Code.X 4중 방어 방패 SVG -->
-            <div class="tilt-card p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+            <div id="shield-card-trigger" class="tilt-card p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
               <div class="sm:col-span-5 flex items-center justify-center">
                 <svg viewBox="0 0 220 220" class="w-40 h-40 sm:w-44 sm:h-44" role="img" aria-label="Code.X 4중 방어 방패 시각화">
                   <!-- 4중 보호막 링 (체크 상태에 따라 색상이 밝게 점등) -->
@@ -962,7 +989,7 @@
             </div>
 
             <!-- 하단: Chart.js 실시간 보안 방어력 레이더 차트 -->
-            <div class="tilt-card p-4 sm:p-5 flex-1 flex flex-col justify-between">
+            <div id="security-radar-card" class="tilt-card p-4 sm:p-5 flex-1 flex flex-col justify-between">
               <div class="flex items-center justify-between mb-1">
                 <h3 class="text-sm sm:text-base font-bold text-white">영역별 보안 방어력 지수 (실시간 시뮬레이션)</h3>
                 <span class="font-mono text-xs text-emerald-400">RADAR METRICS</span>
@@ -1622,6 +1649,106 @@
         ruleState.fill(false);
         updateSecurityDashboard();
       });
+
+      /* ------------------------------------------------------------------------
+         8. 숫자 & 그래프 마우스 호버 자동 채우기 효과 (Hover-to-Fill)
+         ------------------------------------------------------------------------ */
+      function animateNumberElement(el, targetVal) {
+        const prefix = el.dataset.prefix || '';
+        const suffix = el.dataset.suffix || '';
+        const duration = 700;
+        const startTime = performance.now();
+
+        function step(now) {
+          const progress = Math.min(1, (now - startTime) / duration);
+          const eased = 1 - Math.pow(1 - progress, 4);
+          const current = Math.round(targetVal * eased);
+          el.textContent = `${prefix}${current.toLocaleString()}${suffix}`;
+          if (progress < 1) {
+            requestAnimationFrame(step);
+          }
+        }
+        requestAnimationFrame(step);
+      }
+
+      document.querySelectorAll('.fill-trigger').forEach((trigger) => {
+        trigger.addEventListener('mouseenter', () => {
+          trigger.classList.add('filled');
+          trigger.querySelectorAll('.count-num').forEach((numEl) => {
+            const target = Number(numEl.dataset.target || 0);
+            animateNumberElement(numEl, target);
+          });
+        });
+      });
+
+      // 방패 카드 호버 시 방어율(0% -> 현재 방어율) 자동 채우기
+      const shieldCardTrigger = document.getElementById('shield-card-trigger');
+      if (shieldCardTrigger) {
+        shieldCardTrigger.addEventListener('mouseenter', () => {
+          const svgScoreEl = document.getElementById('shield-score-svg');
+          if (!svgScoreEl) return;
+          const targetPct = parseInt(svgScoreEl.textContent, 10) || 0;
+          const startTime = performance.now();
+          const duration = 680;
+          function tick(now) {
+            const p = Math.min(1, (now - startTime) / duration);
+            const eased = 1 - Math.pow(1 - p, 4);
+            svgScoreEl.textContent = `${Math.round(targetPct * eased)}%`;
+            if (p < 1) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+        });
+      }
+
+      // Chart.js 그래프 카드 호버 시 차트가 0에서 목표치로 다시 채워지는 애니메이션
+      function attachChartHoverFill(cardId, getChart, zeroDataList, realDataList) {
+        const cardEl = document.getElementById(cardId);
+        if (!cardEl) return;
+        let lastRun = 0;
+
+        cardEl.addEventListener('mouseenter', () => {
+          const now = Date.now();
+          if (now - lastRun < 950) return;
+          lastRun = now;
+
+          const chart = getChart();
+          if (!chart) return;
+
+          const currentData = realDataList();
+          chart.data.datasets.forEach((ds, idx) => {
+            ds.data = [...zeroDataList[idx]];
+          });
+          chart.update('none');
+
+          requestAnimationFrame(() => {
+            chart.data.datasets.forEach((ds, idx) => {
+              ds.data = [...currentData[idx]];
+            });
+            chart.update();
+          });
+        });
+      }
+
+      attachChartHoverFill(
+        'ai-trend-card',
+        () => aiTrendChart,
+        [[0, 0, 0, 0, 0], [0, 0, 0, 0, 0]],
+        () => [[12, 24, 41, 59, 74], [14, 31, 68, 134, 245]]
+      );
+
+      attachChartHoverFill(
+        'ai-doughnut-card',
+        () => aiTypeDoughnutChart,
+        [[0, 0, 0, 0]],
+        () => [[38, 27, 21, 14]]
+      );
+
+      attachChartHoverFill(
+        'security-radar-card',
+        () => securityRadarChart,
+        [[0, 0, 0, 0, 0]],
+        () => [[...securityRadarChart.data.datasets[0].data]]
+      );
 
       // 초기 상태 렌더링
       updateSecurityDashboard();
